@@ -1,0 +1,13 @@
+{
+  "association_original_manifest": {
+    "listed": 79,
+    "mismatches": 0
+  },
+  "collision_original_manifest": {
+    "listed": 18,
+    "mismatches": 0
+  },
+  "attribution": "Sphere, association and collision candidate supplied by Claude; mirror/controller and reviewers supplied by Codex. Same project context; not external certification.",
+  "curation": "Source and pin records retained; two test harness corrections; task brief local path replaced. Original evidence archives and private gold excluded.",
+  "frozen_a1_a2": "Frozen before December 1 implementation review; neither task nor gold files modified by December 2 evaluation. Current 20/5 second review limits declared separately."
+}

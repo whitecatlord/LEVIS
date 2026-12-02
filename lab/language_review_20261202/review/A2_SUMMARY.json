@@ -1,0 +1,14 @@
+{
+  "tasks": 24,
+  "verdicts": {
+    "AMBIGUOUS": 7,
+    "NONE": 10,
+    "SINGLE": 7
+  },
+  "any_correct_group": 13,
+  "rank_one_correct": 13,
+  "single_incorrect": 1,
+  "sphere_seconds": 20,
+  "association_seconds": 5,
+  "scope": "Targeted synthetic missing-operation corpus; finite private cases; not external blind certification."
+}

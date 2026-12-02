@@ -1,0 +1,248 @@
+[
+  {
+    "plate_type": "WORLD_SNAPSHOT",
+    "plate_hash": "ws_g",
+    "commit_index": 0,
+    "parent_hash": null,
+    "world_id": "w",
+    "genesis": true,
+    "rooms": {
+      "r1": {
+        "room_id": "r1",
+        "exits": {},
+        "flags": []
+      }
+    },
+    "entities": {
+      "p1": {
+        "entity_id": "p1",
+        "identity_hash": "ih_p1",
+        "entity_type": "player_character",
+        "room_id": "r1",
+        "state": {
+          "status_flags": []
+        }
+      }
+    },
+    "active_world_hash": "ws_g",
+    "metadata": {
+      "checkpoint": true,
+      "checkpoint_label": "world_start",
+      "divergence_point": true,
+      "branch_ids": [
+        "ba",
+        "bb"
+      ],
+      "comparison_manifest": {
+        "branch_a": [],
+        "branch_b": [],
+        "divergence_commit_index": 0
+      }
+    }
+  },
+  {
+    "plate_type": "PROGRAM_SUBROUTINE",
+    "plate_hash": "ps_1",
+    "commit_index": 1,
+    "parent_hash": null,
+    "world_id": "w",
+    "subroutine_id": "rule_main",
+    "entry_point": "r1",
+    "deterministic": true,
+    "side_effect_map": {},
+    "rules": [
+      {
+        "rule_id": "r1",
+        "conditions": [],
+        "on_success": null,
+        "on_fail": null
+      }
+    ],
+    "metadata": {}
+  },
+  {
+    "plate_type": "HYPOTHESIS_LEDGER",
+    "plate_hash": "hl_1",
+    "commit_index": 2,
+    "parent_hash": null,
+    "world_id": "w",
+    "ledger_id": "hl_p1",
+    "owner_entity_id": "p1",
+    "prior_ledger_ref": null,
+    "hypotheses": [],
+    "metadata": {
+      "surface_exposed": false,
+      "internal_persistence": true
+    }
+  },
+  {
+    "plate_type": "ACTIVATION_REGISTRY",
+    "plate_hash": "ar_1",
+    "commit_index": 3,
+    "parent_hash": null,
+    "world_id": "w",
+    "active_world_hash": "ws_g",
+    "world_id_ref": "w",
+    "status": "ACTIVE",
+    "metadata": {}
+  },
+  {
+    "plate_type": "WORLD_SNAPSHOT",
+    "plate_hash": "ws_pre_divergence",
+    "commit_index": 4,
+    "parent_hash": null,
+    "world_id": "w",
+    "genesis": false,
+    "rooms": {
+      "r1": {
+        "room_id": "r1",
+        "exits": {},
+        "flags": []
+      }
+    },
+    "entities": {
+      "p1": {
+        "entity_id": "p1",
+        "identity_hash": "ih_p1",
+        "entity_type": "player_character",
+        "room_id": "r1",
+        "state": {
+          "status_flags": []
+        }
+      }
+    },
+    "active_world_hash": "ws_pre_divergence",
+    "metadata": {
+      "checkpoint": true,
+      "checkpoint_label": "pre_divergence"
+    }
+  },
+  {
+    "plate_type": "WORLD_SNAPSHOT",
+    "plate_hash": "ws_post_divergence_branch_a",
+    "commit_index": 5,
+    "parent_hash": null,
+    "world_id": "w",
+    "genesis": false,
+    "rooms": {
+      "r1": {
+        "room_id": "r1",
+        "exits": {},
+        "flags": []
+      }
+    },
+    "entities": {
+      "p1": {
+        "entity_id": "p1",
+        "identity_hash": "ih_p1",
+        "entity_type": "player_character",
+        "room_id": "r1",
+        "state": {
+          "status_flags": []
+        }
+      }
+    },
+    "active_world_hash": "ws_post_divergence_branch_a",
+    "metadata": {
+      "checkpoint": true,
+      "checkpoint_label": "post_divergence_branch_a"
+    }
+  },
+  {
+    "plate_type": "WORLD_SNAPSHOT",
+    "plate_hash": "ws_post_divergence_branch_b",
+    "commit_index": 6,
+    "parent_hash": null,
+    "world_id": "w",
+    "genesis": false,
+    "rooms": {
+      "r1": {
+        "room_id": "r1",
+        "exits": {},
+        "flags": []
+      }
+    },
+    "entities": {
+      "p1": {
+        "entity_id": "p1",
+        "identity_hash": "ih_p1",
+        "entity_type": "player_character",
+        "room_id": "r1",
+        "state": {
+          "status_flags": []
+        }
+      }
+    },
+    "active_world_hash": "ws_post_divergence_branch_b",
+    "metadata": {
+      "checkpoint": true,
+      "checkpoint_label": "post_divergence_branch_b"
+    }
+  },
+  {
+    "plate_type": "WORLD_SNAPSHOT",
+    "plate_hash": "ws_world_end_branch_a",
+    "commit_index": 7,
+    "parent_hash": null,
+    "world_id": "w",
+    "genesis": false,
+    "rooms": {
+      "r1": {
+        "room_id": "r1",
+        "exits": {},
+        "flags": []
+      }
+    },
+    "entities": {
+      "p1": {
+        "entity_id": "p1",
+        "identity_hash": "ih_p1",
+        "entity_type": "player_character",
+        "room_id": "r1",
+        "state": {
+          "status_flags": []
+        }
+      }
+    },
+    "active_world_hash": "ws_world_end_branch_a",
+    "metadata": {
+      "checkpoint": true,
+      "checkpoint_label": "world_end_branch_a",
+      "review_hook": true,
+      "review_hook_id": "hook_a"
+    }
+  },
+  {
+    "plate_type": "WORLD_SNAPSHOT",
+    "plate_hash": "ws_world_end_branch_b",
+    "commit_index": 8,
+    "parent_hash": null,
+    "world_id": "w",
+    "genesis": false,
+    "rooms": {
+      "r1": {
+        "room_id": "r1",
+        "exits": {},
+        "flags": []
+      }
+    },
+    "entities": {
+      "p1": {
+        "entity_id": "p1",
+        "identity_hash": "ih_p1",
+        "entity_type": "player_character",
+        "room_id": "r1",
+        "state": {
+          "status_flags": []
+        }
+      }
+    },
+    "active_world_hash": "ws_world_end_branch_b",
+    "metadata": {
+      "checkpoint": true,
+      "checkpoint_label": "world_end_branch_b",
+      "review_hook": true,
+      "review_hook_id": "hook_b"
+    }
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "platform": "Windows",
+  "python": "3.13.17",
+  "frozen_python": "3.13.18",
+  "original_association_suite": {
+    "tests": 74,
+    "pass": 73,
+    "fail": 1,
+    "cause": "WindowsError already exists on Windows, so synthetic difference was absent"
+  },
+  "corrected_association_suite": {
+    "tests": 74,
+    "pass": 74,
+    "changes": "fixture only; synthetic absent exception name"
+  },
+  "original_portability": {
+    "conditions": 10,
+    "held": 2,
+    "cause": "expected excluded WindowsError note misclassified as failure in eight normal conditions"
+  },
+  "corrected_portability": {
+    "conditions": 10,
+    "held": 10,
+    "changes": "harness only; exact expected excluded-note set"
+  },
+  "implementation_modified": false,
+  "pins_modified": false,
+  "independent_entry_probes": {
+    "top_level_loop": "REFUSED:TASK_SOURCE_DOES_NOT_FINISH_LOADING",
+    "infinite_examples": "REFUSED:EXAMPLES_ARE_NOT_PLAIN_DATA",
+    "dict_subclass": "BREAK:custom get executes during refusal",
+    "object_name": "BREAK:custom repr executes during refusal"
+  },
+  "python312_custody": "REFUSED:seed differs and statistics.quantiles behavior differs",
+  "redteam": {
+    "attacks": 23,
+    "holds": 23,
+    "breaks": 0,
+    "limitation": "Official H18 did not find alternate Python executables; separate direct Python3.12.10 custody refusal verified."
+  }
+}

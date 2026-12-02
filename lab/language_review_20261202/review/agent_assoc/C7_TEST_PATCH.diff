@@ -1,0 +1,19 @@
+--- original/test_assoc.py
++++ review/test_assoc.py
+@@ -1,12 +1,12 @@
+     def test_c7_a_name_the_rule_threw_away_is_reported_not_refused(self):
+-        """Frozen where Python had one more builtin (Windows: WindowsError, an exception class). The kept library
++        """Frozen with a synthetic extra exception name absent on every test host. The kept library
+         is identical, so association may run; the difference is written into the result, never hidden."""
+-        p = self._rec(Path(tempfile.mkdtemp()), extra_excluded={'builtins.WindowsError': 'EXCEPTION_CLASS'})
++        p = self._rec(Path(tempfile.mkdtemp()), extra_excluded={'builtins.LevisFrozenOnlyError': 'EXCEPTION_CLASS'})
+         self.assertEqual(custody.verify(lib(), p), [])
+         notes = custody.check(lib(), p)['notes']
+-        self.assertTrue(any('builtins.WindowsError' in n for n in notes), notes)
++        self.assertTrue(any('builtins.LevisFrozenOnlyError' in n for n in notes), notes)
+         t = mk('mid', 'def mid(xs):\n    return xs[0]\n', [([3, 1, 2], 2), ([4, 9, 5], 5)])
+         res = engine.associate(t, lib(), custody_path=p)
+         self.assertNotEqual(res['verdict'], 'REFUSED')
+-        self.assertTrue(any('builtins.WindowsError' in n for n in res['custody_notes']))
++        self.assertTrue(any('builtins.LevisFrozenOnlyError' in n for n in res['custody_notes']))
+ 

@@ -1,0 +1,26 @@
+{
+  "platform": "Windows",
+  "python": "3.13.17",
+  "packaged_suites": {
+    "sphere": {
+      "passed": 59
+    },
+    "association": {
+      "passed": 74
+    },
+    "mirror": {
+      "passed": 11,
+      "skipped": 1,
+      "reason": "symlink privilege"
+    },
+    "adapter": {
+      "passed": 11
+    },
+    "process": {
+      "passed": 10
+    }
+  },
+  "passed": 165,
+  "skipped": 1,
+  "diagnostics": "Known failures are preserved in the review folders; passing mechanics are not acceptance certification."
+}
