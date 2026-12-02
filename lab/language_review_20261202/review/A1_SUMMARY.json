@@ -1,0 +1,12 @@
+{
+  "pairs": 30,
+  "scored": 30,
+  "shape_hits": 14,
+  "words_hits": 0,
+  "b_shape_only": 14,
+  "c_words_only": 0,
+  "p_one_sided": 6.103515625e-05,
+  "decision": "SHAPE_BEATS_WORDS",
+  "note": "A non-significant result means no large effect was shown, not that there is no effect.",
+  "limitation": "Neutral target identifiers disadvantage word retrieval; manual equivalences and six examples do not establish general equivalence or cross-discipline transfer."
+}

@@ -1,0 +1,30 @@
+--- original/assoc_portability.py
++++ review/assoc_portability.py
+@@ -74,6 +74,11 @@
+         ('a builtin the rule throws away (like WindowsError)', ['-I'], pkg, 'exception', None, None, 'note'),
+         ('a builtin the rule would keep', ['-I'], pkg, 'keepable', None, None, 'refuse'),
+     ]
++    # Windows has this excluded exception alias; its expected note is not a failure.
++    frozen = json.loads((pkg / 'A0_CUSTODY.json').read_text(encoding='utf-8'))
++    expected_excluded = set()
++    if sys.platform == 'win32' and 'builtins.WindowsError' not in frozen['seed_library']['excluded']:
++        expected_excluded.add('EXCLUDED_NAME_ONLY_HERE:builtins.WindowsError:EXCEPTION_CLASS')
+     results, bad = [], 0
+     for name, flags, where, extra, env, cwd, want in conds:
+         r = run_probe(py, flags, where, extra, env, cwd)
+@@ -85,7 +90,14 @@
+             got = 'note'
+         else:
+             got = 'clean'
+-        ok = got == want
++        actual_excluded = {n for n in r.get('notes', []) if n.startswith('EXCLUDED')}
++        if want == 'clean':
++            ok = 'error' not in r and not r.get('problems') and actual_excluded == expected_excluded
++        elif want == 'note':
++            ok = ('error' not in r and not r.get('problems') and actual_excluded ==
++                  expected_excluded | {'EXCLUDED_NAME_ONLY_HERE:builtins.LevisPretendError:EXCEPTION_CLASS'})
++        else:
++            ok = got == want
+         bad += not ok
+         results.append({'condition': name, 'want': want, 'got': got, 'ok': ok, 'detail': r})
+         print(f"{'HOLDS' if ok else 'BREAK':<6} {name:<52} want {want:<7} got {got:<7} "

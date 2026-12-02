@@ -1,0 +1,12 @@
+{
+  "durable_disagreement": "PASS",
+  "repetition_cannot_replace_current_observation": "PASS",
+  "same_epoch_restart_budget": "PASS",
+  "reconstitution_global_bound": {
+    "status": "GAP",
+    "reserved": 13,
+    "distinct_behavioral_programs": 1,
+    "finding": "Budget is per literal contract/source key. Source whitespace opens a new epoch without evidence validation; no global or evidence-triggered restart bound."
+  },
+  "public_support_does_not_authorize_or_certify": "PASS"
+}

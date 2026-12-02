@@ -1,3 +1,5 @@
+> **December 2 review candidate:** [Executable vocabulary, Windows checks, and retained failures](lab/language_review_20261202/README.md). Search/collision results remain proposals; owner authority and independent evidence stay separate. The continuous self-development loop is unqualified.
+
 <p align="center"><img src="assets/levis-banner.svg" alt="LEVIS — Build the body. Keep the lineage." width="100%"></p>
 
 <p align="center"><strong>A research architecture for portable AI memory, evidence-aware knowledge, and governed agents.</strong></p>

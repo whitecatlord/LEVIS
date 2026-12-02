@@ -1,0 +1,276 @@
+{
+  "all_match": true,
+  "python_files": 45,
+  "files": [
+    {
+      "module": "mirror_exchange_20261129",
+      "path": "mirror.py",
+      "sha256": "f836c9459cc602195da1e36511c73d5991aa9735f73ccc2cf5a9502ce21b6249",
+      "matches_original_now": true
+    },
+    {
+      "module": "mirror_exchange_20261129",
+      "path": "qualify.py",
+      "sha256": "f0fd553f15e30a955e2d5745863b8b9540ac765d6d3be3325c6fce9a4ce2fb33",
+      "matches_original_now": true
+    },
+    {
+      "module": "mirror_exchange_20261129",
+      "path": "test_mirror.py",
+      "sha256": "d012abbb4a27111681a1a3401d12faf726312e1d14ffb7c6ab411e8abd0789ea",
+      "matches_original_now": true
+    },
+    {
+      "module": "ring_adaptation_20261130",
+      "path": "code_core_r1/lab/code_core/__init__.py",
+      "sha256": "30811f43d97b66a7deb196a90040657361420aaef88d979e800829751e703d68",
+      "matches_original_now": true
+    },
+    {
+      "module": "ring_adaptation_20261130",
+      "path": "code_core_r1/lab/code_core/bench.py",
+      "sha256": "4bca0ce8a4815b49839096d8e887ec1a0ec47fd4731bd2f05cc23012e358a8d8",
+      "matches_original_now": true
+    },
+    {
+      "module": "ring_adaptation_20261130",
+      "path": "code_core_r1/lab/code_core/contract.py",
+      "sha256": "2f0a6188e060d3961dd1180a6326388bb2ed65c3993a68a46bc12ff29562adf9",
+      "matches_original_now": true
+    },
+    {
+      "module": "ring_adaptation_20261130",
+      "path": "code_core_r1/lab/code_core/fill.py",
+      "sha256": "1d4ced2a7e5d68c83e119d503bccaeb3ffd0b065a59405bc457a60a3ca45c9c8",
+      "matches_original_now": true
+    },
+    {
+      "module": "ring_adaptation_20261130",
+      "path": "code_core_r1/lab/code_core/gate.py",
+      "sha256": "a14ac30f878ea762449a3a0f02b0924566483c59f3e619919e0dc277563b293e",
+      "matches_original_now": true
+    },
+    {
+      "module": "ring_adaptation_20261130",
+      "path": "code_core_r1/lab/code_core/harness.py",
+      "sha256": "3898bbacc07a1f94c45fe5a1516a3df3def69f0abaddbeb18c3de21500f395e0",
+      "matches_original_now": true
+    },
+    {
+      "module": "ring_adaptation_20261130",
+      "path": "code_core_r1/lab/code_core/holdout.py",
+      "sha256": "9505e41d24e02f88920aceb2a278ef7d0d7ee2775aa862eba9eb81bdca8a0a90",
+      "matches_original_now": true
+    },
+    {
+      "module": "ring_adaptation_20261130",
+      "path": "code_core_r1/lab/code_core/ledger.py",
+      "sha256": "a5c8682f33e11505ef413eaf0e04385a4621f6d73c0baad41079e4df931988d2",
+      "matches_original_now": true
+    },
+    {
+      "module": "ring_adaptation_20261130",
+      "path": "code_core_r1/lab/code_core/library.py",
+      "sha256": "f82abc13bafe24e4920c5c5cddb736d22bfdf6e5a1f6bf402cfb3806ab3614ec",
+      "matches_original_now": true
+    },
+    {
+      "module": "ring_adaptation_20261130",
+      "path": "code_core_r1/lab/code_core/machine.py",
+      "sha256": "a669f9dc9d41be487556cb6f8c1845dde7f076833d621de086fe53ca55b80bd0",
+      "matches_original_now": true
+    },
+    {
+      "module": "ring_adaptation_20261130",
+      "path": "code_core_r1/lab/code_core/prompt.py",
+      "sha256": "e61d152d73da1b1a775a7d2e67cad43486aacee7554c6d47c4eaf5cd2fff784c",
+      "matches_original_now": true
+    },
+    {
+      "module": "ring_adaptation_20261130",
+      "path": "code_core_r1/lab/code_core/run.py",
+      "sha256": "8af63b37ab3bf50477c548df2f3b9b7a9bf49c3ab81ac7326dbad7a3d5c0916e",
+      "matches_original_now": true
+    },
+    {
+      "module": "ring_adaptation_20261130",
+      "path": "code_core_r1/lab/code_core/spec_strength.py",
+      "sha256": "ac729356fb0f8fd1f83cfcd61dcd03fe4170c409bc0301bccc77428ca6ad8197",
+      "matches_original_now": true
+    },
+    {
+      "module": "ring_adaptation_20261130",
+      "path": "code_core_r1/lab/code_core/specs/game2048_glue.py",
+      "sha256": "c9c97c6ca37fc7a8032a68d90af94cab16146039893488de06780c03132a574b",
+      "matches_original_now": true
+    },
+    {
+      "module": "ring_adaptation_20261130",
+      "path": "code_core_r1/lab/code_core/specs/reference_2048.py",
+      "sha256": "6415df805d65ff5a7a78efc0c6faa1a517a9e6a9e781529fc66a84c0b333d4c5",
+      "matches_original_now": true
+    },
+    {
+      "module": "ring_adaptation_20261130",
+      "path": "code_core_r1/lab/code_core/tests/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matches_original_now": true
+    },
+    {
+      "module": "ring_adaptation_20261130",
+      "path": "code_core_r1/lab/code_core/tests/mutation_check.py",
+      "sha256": "8381662741757147caea7b325da8256e149345b5846b07d0059a11e97d8e0be8",
+      "matches_original_now": true
+    },
+    {
+      "module": "ring_adaptation_20261130",
+      "path": "code_core_r1/lab/code_core/tests/test_code_core.py",
+      "sha256": "cc0a83c7d96f5f792e7de6f1b5b638c837074108d7fa3dccfc5cb43919166753",
+      "matches_original_now": true
+    },
+    {
+      "module": "ring_adaptation_20261130",
+      "path": "code_core_r1/lab/code_core/workers.py",
+      "sha256": "52b43ce14f765f090dedd02d889253549c888de1fc1a515aa2671750a990d14c",
+      "matches_original_now": true
+    },
+    {
+      "module": "ring_adaptation_20261130",
+      "path": "controller.py",
+      "sha256": "a86b99a24acefff56a856d8eaa2f3ff88db074e44d708b8e6ad80d74c0000461",
+      "matches_original_now": true
+    },
+    {
+      "module": "ring_adaptation_20261130",
+      "path": "finish.py",
+      "sha256": "678083c0fa82ce3591724988b0e698c6ab7be6115cf421bce73ff4cca79bfc85",
+      "matches_original_now": true
+    },
+    {
+      "module": "ring_adaptation_20261130",
+      "path": "freeze_tasks.py",
+      "sha256": "102d8aa650d12d549fa857f1a4df09317ab687c8d5510210ae5e381fa8d1992a",
+      "matches_original_now": true
+    },
+    {
+      "module": "ring_adaptation_20261130",
+      "path": "levis_adapter.py",
+      "sha256": "61f65ba7c48f119b20bdc73e145173b9a34661eb1f463e43f5a0a4bf8d3ee658",
+      "matches_original_now": true
+    },
+    {
+      "module": "ring_adaptation_20261130",
+      "path": "model_worker.py",
+      "sha256": "e7da7e659a375b3ac83ca91303fd2b1df03f608d0cde1309e4beab82b3e4be22",
+      "matches_original_now": true
+    },
+    {
+      "module": "ring_adaptation_20261130",
+      "path": "pipeline.py",
+      "sha256": "e72e03ad40193eb403adb23f6775a18086b8d80fb8ef377b4022aca921451940",
+      "matches_original_now": true
+    },
+    {
+      "module": "ring_adaptation_20261130",
+      "path": "run_ring2.py",
+      "sha256": "bf42686bc109f91e88773e94c5f9fd305baffa8dc50ce33a47a3609e981ae700",
+      "matches_original_now": true
+    },
+    {
+      "module": "ring_adaptation_20261130",
+      "path": "runtime_r1.py",
+      "sha256": "daaaf226b3adf461f9ce5df2d8ada6e3981523c10c6129653c22c98c37e9a928",
+      "matches_original_now": true
+    },
+    {
+      "module": "ring_adaptation_20261130",
+      "path": "score_fresh.py",
+      "sha256": "b00cd108d8edab1a2fcedaed383d016429931216f6edf5cea0376b56a879a5e4",
+      "matches_original_now": true
+    },
+    {
+      "module": "ring_adaptation_20261130",
+      "path": "test_controller.py",
+      "sha256": "292b9bbc3b69df6799659f688965b759587ada39c92b08afaf0ff774334b4371",
+      "matches_original_now": true
+    },
+    {
+      "module": "ring_adaptation_20261130",
+      "path": "test_integration.py",
+      "sha256": "ad1bfcaf5be24b96e8501bbabd946922884ab048a26c4dbb72270e10800d04de",
+      "matches_original_now": true
+    },
+    {
+      "module": "ring_adaptation_20261130",
+      "path": "test_levis_adapter.py",
+      "sha256": "6515f8e6f8b4e3ed3adfec8f9bc0a3db6adf80ceec0f01f2a3e3f7065055e856",
+      "matches_original_now": true
+    },
+    {
+      "module": "ring_adaptation_20261130",
+      "path": "vendor/levis_repair.py",
+      "sha256": "8e2c70cb9efe9e77548fee3241c0a70d8d594a5ad491d86cef034697d4678a79",
+      "matches_original_now": true
+    },
+    {
+      "module": "ring_adaptation_20261130",
+      "path": "vendor/ring1_runner.py",
+      "sha256": "4ffac6d41763c660d7c76d58a5ace0858fb3990b71f13ce54771e4e2466df5d6",
+      "matches_original_now": true
+    },
+    {
+      "module": "levis_discussion_20261130",
+      "path": "compact_loop.py",
+      "sha256": "72bf19aeffe8747e645f710308fe1ebac25e95693df87201fa7fb28a9bf8d555",
+      "matches_original_now": true
+    },
+    {
+      "module": "levis_discussion_20261130",
+      "path": "discuss.py",
+      "sha256": "8523fa5452c1ea667a13d587e8ee508bb9071ffe4c1c61e1d1ebaf7adc42b042",
+      "matches_original_now": true
+    },
+    {
+      "module": "levis_discussion_20261130",
+      "path": "failure_memory.py",
+      "sha256": "42d1cbd4a4b280e2f307ca380d00f407d9ca4fb095bd749f8ba87727eaa8d3cd",
+      "matches_original_now": true
+    },
+    {
+      "module": "levis_discussion_20261130",
+      "path": "finish.py",
+      "sha256": "d55cf8c0fede96494eebb065c2636061eaef420dc776880b8bd5b245d12c7c43",
+      "matches_original_now": true
+    },
+    {
+      "module": "levis_discussion_20261130",
+      "path": "live_probe.py",
+      "sha256": "c93db247350856952268546c90bbb625db857fbf9a713707052284ce1da0f90e",
+      "matches_original_now": true
+    },
+    {
+      "module": "levis_discussion_20261130",
+      "path": "structured_probe.py",
+      "sha256": "d08889facc0fc6c0371a946fb35dc1abda5489c0d162410321214937b4725a6a",
+      "matches_original_now": true
+    },
+    {
+      "module": "levis_discussion_20261130",
+      "path": "test_compact_loop.py",
+      "sha256": "70399bba5cf4e045af09b258dbb6bdc6b67241d5885ed6547ab69af84cfb3d6e",
+      "matches_original_now": true
+    },
+    {
+      "module": "levis_discussion_20261130",
+      "path": "test_failure_memory.py",
+      "sha256": "bb915ba603a7c0e5a9638cafe07a0d4b355a592da303e2c7248624f213fa67b6",
+      "matches_original_now": true
+    },
+    {
+      "module": "levis_discussion_20261130",
+      "path": "test_structured_probe.py",
+      "sha256": "c8fdb8feede92be9651c2b1c9861b7b57698a29bb763ce6a4bd638b50583d506",
+      "matches_original_now": true
+    }
+  ]
+}

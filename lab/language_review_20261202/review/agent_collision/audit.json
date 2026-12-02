@@ -1,0 +1,147 @@
+{
+  "python": "3.13.17",
+  "full_rerun": "NOT_RUN_NUMPY_MISSING",
+  "proposals": {
+    "all": 2899,
+    "stable": 2196,
+    "stable_formed_fewer_than_7_worlds": 2070,
+    "stable_cross_predicted_histogram": {
+      "2": 39,
+      "4": 229,
+      "6": 1802,
+      "8": 126
+    },
+    "reproduces_in_worlds_histogram": {
+      "2": 633,
+      "4": 68,
+      "6": 2,
+      "8": 2196
+    }
+  },
+  "world_dependencies": {
+    "worlds": 8,
+    "unique_example_vectors_per_task": 4,
+    "duplicate_sky_pairs": 108,
+    "proposal_hold_counts_must_be_even": true
+  },
+  "monte_carlo_resolution": {
+    "distinct_binary_pairings": 70,
+    "K": 199,
+    "exact_min_tail": 0.014285714285714285,
+    "probability_sample_p_le_001_for_min_tail": 0.22168933322888043,
+    "deterministic_witness": {
+      "seed": 5,
+      "hits": 0,
+      "estimated_p": 0.005
+    },
+    "two_direction_monotone_witness": {
+      "seed": 12,
+      "hits": 1,
+      "estimated_p": 0.01,
+      "exact_p": 0.02857142857142857,
+      "probability_of_at_most_one_hit": 0.02141118331100615
+    }
+  },
+  "manifest": {
+    "listed": 18,
+    "matched": 18
+  },
+  "run3_record_hashes": {
+    "forecast_run3_sha256": true,
+    "collide3_sha256": true,
+    "collide2_sha256": true,
+    "collide_sha256": true,
+    "pool_sha256": true
+  },
+  "saved_summary": {
+    "worlds": 8,
+    "looks_scored": 16692,
+    "same_structure_pairs": 27,
+    "candidate_invariants": {
+      "pairs": 5,
+      "same_structure": 5,
+      "precision": 1.0,
+      "recall": 0.185
+    },
+    "invariants_outside_structure": [],
+    "fam1_x_fam6_stability": {
+      "fam1_m1~fam6_m1": 0.25,
+      "fam1_m1~fam6_m2": 0.5,
+      "fam1_m1~fam6_m3": 0.25,
+      "fam1_m2~fam6_m1": 0.5,
+      "fam1_m2~fam6_m2": 0.5,
+      "fam1_m2~fam6_m3": 0.25,
+      "fam1_m3~fam6_m1": 0.25,
+      "fam1_m3~fam6_m2": 0.25,
+      "fam1_m3~fam6_m3": 0.25
+    },
+    "decoys_in_an_invariant": [],
+    "same_structure_stability": {
+      "fam1_m1~fam1_m2": 1.0,
+      "fam1_m1~fam1_m3": 0.75,
+      "fam1_m2~fam1_m3": 0.75,
+      "fam2_m1~fam2_m2": 1.0,
+      "fam2_m1~fam2_m3": 1.0,
+      "fam2_m2~fam2_m3": 1.0,
+      "fam3_m1~fam3_m2": 0.75,
+      "fam3_m1~fam3_m3": 0.75,
+      "fam3_m1~fam4_m1": 0.75,
+      "fam3_m1~fam4_m2": 0.75,
+      "fam3_m1~fam4_m3": 0.75,
+      "fam3_m2~fam3_m3": 0.75,
+      "fam3_m2~fam4_m1": 0.75,
+      "fam3_m2~fam4_m2": 0.75,
+      "fam3_m2~fam4_m3": 0.75,
+      "fam3_m3~fam4_m1": 0.75,
+      "fam3_m3~fam4_m2": 0.75,
+      "fam3_m3~fam4_m3": 0.75,
+      "fam4_m1~fam4_m2": 0.75,
+      "fam4_m1~fam4_m3": 0.75,
+      "fam4_m2~fam4_m3": 0.75,
+      "fam5_m1~fam5_m2": 0.75,
+      "fam5_m1~fam5_m3": 0.75,
+      "fam5_m2~fam5_m3": 0.75,
+      "fam6_m1~fam6_m2": 0.75,
+      "fam6_m1~fam6_m3": 1.0,
+      "fam6_m2~fam6_m3": 0.75
+    },
+    "cross_predicted_any_world": {
+      "rows": 2899,
+      "tasks_with_any": 12,
+      "tasks_with_a_wrong_one": 12,
+      "tasks_with_only_correct": 0,
+      "wrong_rows": 703
+    },
+    "stable_proposals": {
+      "rows": 2196,
+      "tasks_with_any": 12,
+      "tasks_with_a_wrong_one": 0,
+      "tasks_with_only_correct": 12,
+      "wrong_rows": 0
+    },
+    "family5_max_lookalikes": [
+      [
+        "L_builtins_abs(L_builtins_max(xs))",
+        2,
+        false
+      ],
+      [
+        "L_math_gcd(L_builtins_max(xs))",
+        2,
+        false
+      ],
+      [
+        "L_math_lcm(L_builtins_max(xs))",
+        2,
+        false
+      ]
+    ],
+    "families_with_a_correct_stable_proposal": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "seconds": 614.4
+  }
+}

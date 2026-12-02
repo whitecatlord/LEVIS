@@ -1,0 +1,9 @@
+{
+  "distinct_pairings": 70,
+  "seed": 12,
+  "shuffles": 199,
+  "hits": 1,
+  "exact_two_direction_tail": 0.02857142857142857,
+  "estimated_tail": 0.01,
+  "witness": "sampling_can_cross_threshold_with_fewer_than_100_pairings"
+}
