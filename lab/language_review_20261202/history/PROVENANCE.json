@@ -1,0 +1,15 @@
+{
+  "status": "RECOVERED_SNAPSHOT_NOT_QUALIFIED_PARENT",
+  "scope": "Selected original bytes from a locally recovered boot packet. Original ZIP identity and historical test counts not re-established.",
+  "sources": {
+    "governance_adapter.py": "3a3ac00999dcedb0a726d9b1aba7b7afa35ddab6c361cde921e771df0cad7091",
+    "levis_compiler/error_schema.py": "09f9c8692612c48ce54cf9a3126f4288d85f149051500ee3d7a73f2dfa5cd334",
+    "levis_compiler/plate_mapper.py": "206a9e0b0d0a9eeca50b19edd71592a65cfb6c32552b1454b1ecc9a8cd710add",
+    "levis_compiler/preservation_checker.py": "4af15513055ea9c32247c4dc75ddee17f7b8ec57c8a087459e17a161ad9a804e",
+    "levis_compiler/prune_engine.py": "19b8f659b1bd3b3cbb3c31e3e7a1979c4350f4d77a54196bcd74eb6479cb1189",
+    "levis_compiler/seed_validator.py": "fba4e48c34de19c5eaa261d38cc3907b941dac7f911abb51a35207a3cd946c61",
+    "levis_compiler/__init__.py": "4491308a9f0ba812b35c70e73b382d4d2fa990fd2fc3f1c3eb628489702a37f0"
+  },
+  "fixture": "Synthetic fixture extracted from _base_plates and _ckpt in the recovered test_preservation_checker.py. No private gold or real-world state.",
+  "fixture_parent_sha256": "e9e80d135a39a5758dd50e768053d48a386ab3031d4b3aee795f0b884b7e0ed9"
+}

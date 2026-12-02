@@ -1,4 +1,4 @@
-> **December 2 review candidate:** [Executable vocabulary, Windows checks, and retained failures](lab/language_review_20261202/README.md). Search/collision results remain proposals; owner authority and independent evidence stay separate. The continuous self-development loop is unqualified.
+> **December 2 review candidate:** [Windows checks and retained failures](lab/language_review_20261202/README.md) / [recovered architecture and integration plan](docs/ARCHITECTURE_CONNECTIONS_2026-12-02.md). Search/collision results remain proposals; owner authority and independent evidence stay separate. The continuous self-development loop is unqualified.
 
 <p align="center"><img src="assets/levis-banner.svg" alt="LEVIS — Build the body. Keep the lineage." width="100%"></p>
 

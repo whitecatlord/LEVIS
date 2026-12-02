@@ -1,0 +1,17 @@
+{
+  "python": "3.13.17",
+  "platform": "Windows",
+  "observations": {
+    "delivered_import": {
+      "exception": "ModuleNotFoundError",
+      "missing": "levis_compiler.spherical_core"
+    },
+    "positive_fixture_accepted": true,
+    "dangling_room_accepted": true,
+    "governance_without_engine": {
+      "accepted": true,
+      "message": "LEVIS_ENGINE_PATH not set; invariant check skipped (skeleton)"
+    },
+    "scope": "Historical snapshot; component path only; full validation_runner and live integration not exercised."
+  }
+}

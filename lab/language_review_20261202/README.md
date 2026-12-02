@@ -2,6 +2,8 @@
 
 Review candidate, 2026-12-02. Owner requested review of Claude's work, parallel Windows testing, assembly, and a GitHub update. This snapshot assembles candidate mechanisms and reproducible diagnostics; it does not install them into the running LEVIS application or promote them into canonical Base.
 
+Follow-up: [recovered architecture, concrete historical gaps, and integration order](../../docs/ARCHITECTURE_CONNECTIONS_2026-12-02.md). The [historical diagnostic](history/reproduce.py) preserves three additional findings on a separately identified snapshot; these are not failures attributed to the current governed Base.
+
 ## What the words commit us to checking
 
 | Term | Executable meaning | Review result |
