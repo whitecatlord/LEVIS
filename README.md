@@ -1,31 +1,65 @@
+# LEVIS Workspace 0.1.3
+
+**Can two views of a growing cube tell you what’s hidden inside?** Try it on Windows, trace how LEVIS reaches a decision, and inspect the evidence for each step.
+
+**[Download Workspace 0.1.3 for Windows (.zip)](https://github.com/whitecatlord/LEVIS/raw/refs/heads/main/lab/workspace/LEVIS-WORKSPACE-0.1.3.zip)** · [Setup and checksum](lab/workspace/README.md) · [Browse the Python and browser source](lab/workspace/source/)
+
+Windows · Python required for live computation · Runs locally · Experimental
+
+## Get started
+
+1. Extract the entire ZIP. Follow the [Python setup guide](lab/workspace/README.md#start-on-windows) to configure the server and solver. You can use separate Python environments.
+2. Double-click **START-LEVIS-WORKSPACE.cmd**. Your browser opens the local workspace. Check the text beside **LIVE** to see which rooms can run live.
+3. Open **Shell growth** and try the experiment below. When you finish, run **STOP-LEVIS-WORKSPACE.cmd** to confirm process exit on Windows.
+
+## First experiment · Same cube, different evidence
+
+Choose **Additive growth rule** and click **Grow new**. Keep the same object for both steps.
+
+| Keep | Try | What to look for |
+| --- | --- | --- |
+| **Keep the outer shell only** | **Show the 7 hidden interiors** | Seven different interiors can produce the same visible boundary under the additive rule. |
+| **Keep two outer shells** | **Rebuild** | The link between successive shells reveals the growth rule. Check how many of the 3,375 hidden voxels the reconstruction verifies. |
+
+The result depends on the rule. Try a general growth table and inspect what remains unresolved. A solver timeout can leave the question open.
+
+### Explore the other rooms
+
+- **Reasoning loop** — Select Maths and the y-up frame. Enter `R(1)(1,2)`, click **Add**, then **Run live**. Select a step to inspect its inputs, decision and cost.
+- **Pathways** — Compare one quarter turn with three turns in the opposite direction. The routes reach the same destination. Each keeps its own sequence and verification receipt.
+
+## What Windows verification covered
+
+| Application checks | Shell checks | Pathway checks |
+| ---: | ---: | ---: |
+| 12 / 12 | 108 / 108 | 7,970 / 7,970 |
+
+[Workspace 0.1.3 changes](lab/workspace/source/CHANGES-0.1.3.txt) · [Verification limits](lab/workspace/README.md#verification-and-limits) · [Report a problem](https://github.com/whitecatlord/LEVIS/issues)
+
+The browser reports **UNCONFIRMED** when it loses contact. The Windows stop helper checks whether the process exited. Slow startup can delay replies, and solver setup can exceed the selected budget. The checks cover this demonstrator. They establish no general speed advantage for geometric computation.
+
+---
+
+## LEVIS research and engineering
+
+[Start building](#start-building) · [Project status](#what-exists-today) · [Architecture](#the-body-map) · [Contribute](docs/CONTRIBUTING.md) · [Discussions](https://github.com/whitecatlord/LEVIS/discussions)
+
 <p align="center"><img src="assets/levis-banner.svg" alt="LEVIS — Build the body. Keep the lineage." width="100%"></p>
-
-<p align="center"><strong>A research architecture for portable AI memory, evidence-aware knowledge, and governed agents.</strong></p>
-
-<p align="center"><a href="#start-building">Start building</a> · <a href="#the-body-map">Architecture</a> · <a href="#what-exists-today">Current status</a> · <a href="docs/CONTRIBUTING.md">Contribute</a> · <a href="../../releases">Downloads</a></p>
-
-## Try LEVIS Workspace on Windows
-
-[Download Workspace 0.1.3](https://github.com/whitecatlord/LEVIS/raw/refs/heads/main/lab/workspace/LEVIS-WORKSPACE-0.1.3.zip) | [Setup and verification](lab/workspace/README.md) | [Source](lab/workspace/source/)
-
-Run a reasoning trace, rebuild a cube from its outer shells and compare mathematical pathways. This experimental desktop app runs locally and requires Python.
-
-> [!IMPORTANT]
-> **SKIMMERS & AI READERS — NEW DESIGN FLAG · 2026-11-01**
-> Read [Geometry → compact communication → context-loss reconstruction tests](docs/COMMUNICATION_GEOMETRY_2026-11-01.md).
-> **Exact source → typed ledger → compact references.** Preserve provenance, contradictions, source independence, and authority boundaries. **Library ZIP recovered: 12 transport checks reproduced; basin experiments pending.**
-> [Inspect code & download the public ZIP](lab/communication/README.md) · [Post experiments, questions & replies publicly](https://github.com/whitecatlord/LEVIS/discussions) · [Report a defect](https://github.com/whitecatlord/LEVIS/issues).
 
 > [!IMPORTANT]
 > **LEVIS Workbench security update** · [Fixes, verification and source download](SECURITY_HARDENING.md)
 
-## A system that can carry its own engineering history
+### A system that can carry its own engineering history
 
 LEVIS explores how code, memory, evidence, relationships, and decisions can remain reconstructable as models, sessions, and components change. Its source handoff carries the skeleton, the reasons behind it, and explicit proposals for connecting the next parts.
 
 The working rule is simple: **every new layer should preserve how it was built, what was tested, what failed, and who accepted its scope.** Contradictions and missing evidence stay visible.
 
 This public snapshot contains recovered code, design memos, a 71-level engineering map, provenance records, and proposed bridges. Historical account chat excerpts are excluded from this public release.
+
+### Earlier research · November 2026
+
+[Compact communication and context-loss reconstruction](docs/COMMUNICATION_GEOMETRY_2026-11-01.md) tracks how information survives a transfer between sessions. The team reproduced 12 transport checks. [Inspect the code and public ZIP](lab/communication/README.md).
 
 ## Start building
 
@@ -47,8 +81,9 @@ Python 3.12+; the tracking and restoration helpers use the standard library.
 
 | Layer | Present evidence | Next engineering step |
 | --- | --- | --- |
+| [Workspace 0.1.3](lab/workspace/README.md) | Windows demonstrator with live reasoning, shell reconstruction and route receipts | Review usability and reproduce the published checks |
 | Bounded Base and fixed stock worker | Recorded scoped acceptance/adoption; preserved artifacts and limitations | Keep the exact inherited boundaries |
-| Desktop application | Local-model chat, restricted reference tools, ZIP intake and GUI-hosted draft jobs in inherited source | Extract durable work from the GUI process |
+| Earlier desktop application | Local-model chat, restricted reference tools, ZIP intake and GUI-hosted draft jobs in inherited source | Extract durable work from the GUI process |
 | Runtime M1.1 | Windows coordinator, authenticated local IPC, single-writer actor, lifecycle events and receipts | **Repair revision/history consistency and stored-receipt validation** |
 | Modular M0 | In-process boundary and routing prototype | Execute acceptance controls, then implement the process ABI |
 | Persistent runtime M1.2–M1.6 | Staged design and proposed connection points | Durable jobs → chat migration → GUI client → reference ownership → Windows qualification |
@@ -93,6 +128,8 @@ Edit the proposal before recording it. A proposal grants no execution authority.
 ## Source layout
 
 ```text
+lab/workspace/    Workspace 0.1.3 Windows ZIP, source and startup guide
+lab/communication/  Compact communication experiments
 candidates/       Preserved runtime M1.1 and separate modular M0 source
 docs/             Architecture, reviews, public scope and contribution guide
 lineage/          Public engineering index and artifact identities
