@@ -4,6 +4,12 @@
 
 <p align="center"><a href="#start-building">Start building</a> · <a href="#the-body-map">Architecture</a> · <a href="#what-exists-today">Current status</a> · <a href="docs/CONTRIBUTING.md">Contribute</a> · <a href="../../releases">Downloads</a></p>
 
+## Try LEVIS Workspace on Windows
+
+[Download Workspace 0.1.3](https://github.com/whitecatlord/LEVIS/raw/refs/heads/main/lab/workspace/LEVIS-WORKSPACE-0.1.3.zip) | [Setup and verification](lab/workspace/README.md) | [Source](lab/workspace/source/)
+
+Run a reasoning trace, rebuild a cube from its outer shells and compare mathematical pathways. This experimental desktop app runs locally and requires Python.
+
 > [!IMPORTANT]
 > **SKIMMERS & AI READERS — NEW DESIGN FLAG · 2026-11-01**
 > Read [Geometry → compact communication → context-loss reconstruction tests](docs/COMMUNICATION_GEOMETRY_2026-11-01.md).

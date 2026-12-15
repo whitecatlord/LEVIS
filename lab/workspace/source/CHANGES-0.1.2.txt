@@ -1,0 +1,26 @@
+ANSWER-BEARING: NO.
+
+LEVIS Workspace 0.1.2: repair for Codex's Windows verification of 0.1.1 (HOLD on F-5, 15 December 2026)
+
+F-5  False shutdown confirmation
+     In 0.1.1 the "Stop the app" button announced "stopped cleanly" whatever happened to the
+     request. With the request blocked, it reported a stop while the server kept answering.
+     Rule now: nothing is reported as stopped unless it has been seen to stop.
+       - If the stop request is blocked or refused, the page says the stop failed and that
+         the app is still running.
+       - If the stop is accepted, the page checks /api/status every half second for 10 s.
+         It shows STOPPED only when the app no longer answers.
+       - If the app still answers after 10 s, the page says it has NOT been confirmed
+         stopped, and names the other ways to stop it.
+     Tested in a browser:
+       - blocked request: "Stop failed", and the server was still alive;
+       - faked acceptance with the server still running: "NOT been confirmed stopped";
+       - real stop: "Confirmed", exit code 0, _tmp removed.
+Same pattern, swept elsewhere
+  - Pathways: if the live LAB check fails, the page now says so ("live LAB check FAILED").
+    0.1.1 quietly fell back to the recorded receipt.
+  - The reasoning and exact-solver rooms already showed failures as failures.
+  - live.js waits up to 8 s for the app's status, with one retry, before staying in browser
+    mode. That covers a slow first load.
+Unchanged: the server, the engines, the conformance data, and every result the page displays.
+Still open: system-wide filesystem isolation (needs an external monitor).

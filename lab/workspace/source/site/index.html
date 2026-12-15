@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEVIS workspace</title>
+<meta name="claude:search" content="An interactive 3D workspace for watching a deterministic reasoning system think, with three rooms. In one room, statements pass through eight nested spheres to a guarded centre, and you can add contradictions. In another, a coloured sphere of voxels is collapsed to its outer shells and rebuilt, showing what is verified, a candidate or unresolved, A third room stacks the routes a square takes through turns and flips, keeping every route separate. Each shows timing, storage and fingerprint receipts, like a lab instrument panel beside a rotatable 3D model.">
+<style>
+@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-tight-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/inter-tight-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+
+:root{color-scheme:dark;--bg:#0f1316;--panel:#171d21;--line:#2a333a;--ink:#eef1f2;--dim:#9aa6ad;--red:#ff3ea5;--mag:#ff8c1a;--glass:#cfe3ea;
+--c0:#e9c46a;--c1:#2a9d8f;--c2:#5e81ac;--c3:#b48ead;--c4:#a3be8c;--c5:#d8dee9;--c6:#d08770}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.08;margin:0}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:13px;overflow-wrap:anywhere}
+button,select{font:inherit;color:var(--ink);background:#222a30;border:1px solid #39444c;border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer}
+button:hover{background:#2a343b}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+button[disabled]{opacity:.45;cursor:default}
+.band{padding:clamp(18px,3vw,36px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+header h1{font-size:clamp(30px,5vw,46px)}
+header p{margin:6px 0 0;color:var(--dim);max-width:62ch}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+.tab{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #39444c;background:#222a30;color:var(--ink);text-decoration:none}
+.tab[aria-current=page]{background:var(--ink);color:#0f1316;border-color:var(--ink)}
+.tab.off{opacity:.45}
+.mode{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:var(--dim)}
+.badge{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.02em;padding:3px 9px;border-radius:999px;border:1px solid}
+.b-port{color:#7fd4c8;border-color:#2a9d8f}.b-live{color:#a3be8c;border-color:#a3be8c}.b-rec{color:#b4c6e7;border-color:#5e81ac}.b-con{color:#ffb3a8;border-color:#d08770}
+</style>
+<header class="band"><div class="wrap">
+  <div>
+    <h1>LEVIS workspace</h1>
+    <p>Watch the system work through relationships instead of reading its answers. Feed it statements and watch them pass through its shells. Collapse an object and watch it rebuild what it cannot see. Then try to fool it.</p>
+  </div>
+  <div style="display:grid;gap:10px;justify-items:start">
+    <nav aria-label="Rooms">
+      <a class="tab" href="#reasoning" id="tab-reasoning">Reasoning loop</a>
+      <a class="tab" href="#growth" id="tab-growth">Shell growth</a>
+      <a class="tab" href="#pathways" id="tab-pathways">Pathways</a>
+    </nav>
+    <span class="mode"><span class="badge b-port" id="modebadge">BROWSER</span><span id="modetext">real recorded runs and a verified port, on this device</span><button id="stopapp" hidden style="min-height:32px;font-size:13px">Stop the app</button></span>
+  </div>
+</div></header>
+
+
+<div id="room-reasoning" hidden>
+<style>
+#r-side{max-height:none}
+.grp{display:grid;gap:6px}.grp>span{font-size:13px;color:var(--dim)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:40px;padding:0 10px;border-radius:10px;display:inline-flex;gap:6px;align-items:center}
+.chip code{font-size:13px}.chip small{font-size:12px;color:var(--dim)}
+.chip[aria-pressed=true]{background:#e9eef0;color:#0f1316;border-color:#e9eef0}.chip[aria-pressed=true] small{color:#39444c}
+#r-presets{display:flex;flex-wrap:wrap;gap:6px}#r-presets button{min-height:38px;font-size:14px;border-radius:999px}
+#r-verdict{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#11171b}
+#r-verdict h3{font-size:18px}#r-verdict p{margin:6px 0 0;font-size:15px}#r-verdict .said{color:var(--dim);font-size:14px}
+#r-steps{list-style:none;margin:0;padding:0;display:grid;gap:4px;max-height:340px;overflow:auto}
+#r-steps li{border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer;display:grid;gap:2px;font-size:14px}
+#r-steps li span{color:var(--ink)}#r-steps li em{font-style:normal;color:var(--dim);font-size:13px}
+#r-steps li code{color:var(--dim);font-size:12px;display:none}
+#r-steps li[aria-current=true]{border-color:#e9eef0;background:#1d252b}#r-steps li[aria-current=true] code{display:block}
+#r-svg svg{display:block;max-width:100%}
+#r-svg .gl{stroke:#2a333a;stroke-width:1}#r-svg .ax{stroke:#5a6166;stroke-width:1.5}
+#r-svg .it{fill:#eef1f2}#r-svg .lab{fill:#cfd6da;font-size:13px}
+#r-svg .arc{fill:none;stroke-width:2;stroke-dasharray:5 4}#r-svg .arc.red-cube{stroke:#e0503c}#r-svg .arc.blue-cube{stroke:#4a7fd4}
+#r-svg rect.red-cube{fill:#e0503c}#r-svg rect.blue-cube{fill:#4a7fd4}#r-svg rect.held{fill:none;stroke:#8b979e;stroke-width:2;stroke-dasharray:3 3}
+#r-svg .cand{fill:#cfe3ea33;stroke:#cfe3ea;stroke-width:2}#r-svg .bad{fill:#ff3ea522;stroke:#ff3ea5;stroke-width:3;stroke-dasharray:4 3}
+#r-inspect{position:absolute;right:12px;top:40px;width:min(340px,86%);max-height:calc(100% - 90px);overflow:auto;background:#0f1316f2;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px;display:none}
+#r-inspect h3{font-size:15px;margin:0 28px 6px 0}#r-inspect .ir{display:grid;gap:2px;margin-top:8px}#r-inspect .ir span{color:var(--dim);font-size:13px}#r-inspect .ir p{margin:0;overflow-wrap:anywhere}#r-inspect .ir p.j{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;max-height:9em;overflow:auto;color:#cfd6da}
+#r-inspect .x,#p-inspect .x{position:absolute;right:8px;top:6px;min-height:32px;padding:0 10px}
+</style>
+<section class="roomgrid" aria-label="Reasoning loop room">
+  <div id="r-stage" class="stage">
+    <div id="r-caption" class="caption"></div>
+    <div id="r-inspect" role="dialog" aria-live="polite"></div>
+    <div class="legend"><span><i style="background:#e9c46a"></i>Admitted answer: solid cube, gold halo</span><span><i style="background:#cfe3ea"></i>Your inputs (candidate, never admitted)</span><span><i style="background:#6b7a82"></i>Held / residue</span><span><i style="background:#ff3ea5"></i>Contradiction (knotted ring)</span></div>
+  </div>
+  <div class="side" id="r-side">
+    <div class="row" style="justify-content:space-between"><span class="badge b-rec">RECORDED · real prototype 0.6 + frozen LAB</span><button id="r-play" style="min-height:36px;font-size:14px">Replay</button></div>
+    <p class="note" id="r-load">Loading…</p>
+    <div id="r-verdict" aria-live="polite"><h3>Loading</h3></div>
+    <div class="step"><h2>Tell it something</h2><p class="note" id="r-picked"></p><div id="r-menu"></div></div>
+    <div class="step"><h2>Or try a scenario</h2><div id="r-presets"></div></div>
+    <div class="step" id="r-live" hidden><h2>Type your own <span class="badge b-live">LIVE</span></h2>
+      <div class="row"><select id="r-kind" aria-label="Kind"><option value="language">Words</option><option value="math">Maths</option><option value="code">Code</option><option value="clarification">Trusted clarification</option></select><select id="r-frame" aria-label="Frame"><option value="y-up">y up</option><option value="y-down">y down</option><option value="none">no frame</option></select></div>
+      <input id="r-text" maxlength="256" placeholder="Rotate it 90 degrees." aria-label="Your input" style="width:100%;min-height:44px;font:16px Inter,sans-serif;background:#11171b;color:var(--ink);border:1px solid #39444c;border-radius:10px;padding:0 12px">
+      <div class="row"><button id="r-addlive">Add</button><button id="r-runlive">Run live</button><button id="r-clearlive">Clear</button></div>
+      <ol id="r-livelist" class="note" style="margin:0;padding-left:20px"></ol><p class="note" id="r-livenote">Up to three inputs, run through the real prototype and frozen LAB on this computer.</p></div>
+    <div class="step"><h2>Its steps</h2><ol id="r-steps"></ol></div>
+  </div>
+</section>
+<section class="band" aria-label="Reasoning measurements"><div class="wrap meters">
+  <div class="card"><h2>The maths</h2><p class="note">The cube's corner "it" sits at (1, 2). A quarter turn sends it to (2, −1) clockwise or (−2, 1) counterclockwise. Squares are admitted answers; rings are your inputs, pink and dashed when they contradict.</p><div id="r-svg"></div></div>
+  <div class="card"><h2>Time</h2><div id="r-time"></div></div>
+  <div class="card"><h2>Storage</h2><p class="note">Bytes each shell produced in this run.</p><div class="bars" id="r-bytes"></div></div>
+  <div class="card"><h2>Pathway</h2><dl class="kv" id="r-path"></dl></div>
+  <div class="card"><h2>Receipts</h2><p class="note">Run content: SHA-256 of the full result, timings removed. Anyone with the same code reproduces it exactly.</p><div class="receipt" id="r-rcpt"></div></div>
+</div></section>
+<section class="band explain" aria-label="What this shows"><div class="wrap">
+  <div>
+    <h2>What you are watching</h2>
+    <p>The scene: a red cube and a blue cube. A trusted record says "red turns clockwise, or blue counterclockwise". Nobody has said which cube "it" is.</p>
+    <p>Tap any node to see what it holds, which operation made it, which earlier steps it depends on, why the centre admitted, held or rejected what it did, and whether the same computation recurs in other runs and could be reused.</p>
+    <p>Your inputs enter at the outer shell and work inward through eight shells. Each one is read, converted into the same coordinate frame, and checked against the trusted record by a separate, frozen LAB process. At the centre, the system states only what the record supports. Your inputs can support or contradict an answer. They are never admitted as truth.</p>
+  </div>
+  <div>
+    <h2>What to try</h2>
+    <p><b>Two maths that disagree:</b> a +1 turn and a −1 turn of the same point. No common turn exists; it says so and keeps both.</p>
+    <p><b>Clarify, then contradict:</b> the trusted clarification picks the red cube; your +1 turn says counterclockwise, which conflicts with it. The contradiction is recorded, the clarification stands.</p>
+    <p><b>Bad input beside good:</b> a statement about a point that is not in the scene is isolated for inspection, and admission is held until someone looks.</p>
+    <p><b>y pointing down:</b> the same turn written in a flipped frame converts to the same answer.</p>
+  </div>
+  <div>
+    <h2>Recorded, not simulated</h2>
+    <p class="note">Every combination of up to three of these inputs (469 runs) was run through the real prototype 0.6 with its pinned frozen LAB, each in a fresh instance, and recorded. Recording it twice gave identical content fingerprints. The page draws those records; it computes none of the reasoning. The spheres are a picture of the order the steps run in, shell by shell. They are not evidence that spherical geometry does the reasoning. Typing your own sentences needs the Windows app, which runs the code live. This is LAB code: it has not been promoted into the qualified foundation.</p>
+  </div>
+</div></section>
+</div>
+
+
+<div id="room-pathways" hidden>
+<style>
+.pbtn{border-left:6px solid var(--c);min-height:40px;font-size:14px}
+.pchip{display:inline-block;font-size:13px;padding:2px 8px;border-radius:999px;border:1px solid var(--c);color:var(--ink);margin:2px 4px 2px 0}
+#p-route{min-height:32px}
+#p-store{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:320px;overflow:auto}
+#p-store li{border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer;font-size:14px}
+#p-store li[aria-current=true]{border-color:#e9eef0;background:#1d252b}#p-store li em{display:block;font-style:normal;color:var(--dim);font-size:13px;margin-top:2px}
+.tag{font-size:12px;border:1px solid #8b979e;border-radius:999px;padding:0 6px}.tag.gold{border-color:#e9c46a;color:#e9c46a}
+#p-verdict{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#11171b}#p-verdict h3{font-size:18px}#p-verdict p{margin:6px 0 0;font-size:15px}#p-verdict .said{color:var(--dim);font-size:14px}
+#p-inspect{position:absolute;right:12px;top:40px;width:min(300px,80%);background:#0f1316f2;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px;display:none}#p-inspect h3{font-size:15px}
+#p-presets{display:flex;flex-wrap:wrap;gap:6px}#p-presets button{min-height:38px;font-size:14px;border-radius:999px}
+</style>
+<section class="roomgrid" aria-label="Pathways room">
+  <div id="p-stage" class="stage">
+    <div class="caption"><b>Many interiors, one exterior.</b> The starting square sits on the floor; every step of a route lifts it a level until it reaches the top. Routes in the same class finish in the same place by different paths.</div>
+    <div id="p-inspect" role="dialog" aria-live="polite"></div>
+    <div class="legend"><span><i style="background:#f4f1de"></i>a</span><span><i style="background:#81b29a"></i>b</span><span><i style="background:#3d5a80"></i>c</span><span><i style="background:#e07a5f"></i>d</span><span><i style="background:#e9c46a"></i>Gold ring: equals the target</span><span><i style="background:#ff3ea5"></i>Where a false claim fails</span></div>
+  </div>
+  <div class="side">
+    <div class="row" style="justify-content:space-between"><span class="badge b-port">PORT · w2.py maps + RECORDED LAB receipts</span><button id="p-selfcheck" style="min-height:36px;font-size:14px">Run self-check</button></div>
+    <p class="note" id="p-selfresult">The exact maths is a JavaScript copy of the tested Python. It matched w2.py on 7,970 checks before release; press Run self-check to repeat that here.</p>
+    <p class="note" id="p-load">Loading…</p>
+    <div id="p-verdict" aria-live="polite"><h3>Loading</h3></div>
+    <div class="step"><h2>Build a route</h2><div class="row" id="p-prims"></div><div id="p-route"></div>
+      <div class="row"><button id="p-add">Store this route</button><button id="p-undo">Undo step</button><button id="p-clear">Clear</button></div></div>
+    <div class="step"><h2>Or load a set</h2><div id="p-presets"></div></div>
+    <div class="step"><h2>The store</h2><p class="note">Append-only. Records are never rewritten or merged; links and "shortenable" are worked out when you read them.</p><ul id="p-store"></ul></div>
+    <div class="step"><h2>Make a claim</h2><div class="row"><select id="p-ca" aria-label="First pathway"></select><span>equals</span><select id="p-cb" aria-label="Second pathway"></select><button id="p-claim">Check claim</button></div></div>
+    <div class="step"><h2>Colour is only a label</h2><div class="row"><button id="p-relabel">Rotate the colour code</button></div><p class="note" id="p-relabelnote">Each primitive has a colour. Rotate them and see whether anything that matters changes.</p></div>
+  </div>
+</section>
+<section class="band" aria-label="Pathway measurements"><div class="wrap meters">
+  <div class="card"><h2>Time</h2><div id="p-time"></div></div>
+  <div class="card"><h2>Storage</h2><p class="note">Bytes in the store, and what merging equivalent routes would save.</p><div class="bars" id="p-bytes"></div></div>
+  <div class="card"><h2>Pathway</h2><dl class="kv" id="p-path"></dl></div>
+  <div class="card"><h2>Receipts</h2><p class="note">The class id fingerprints the exact map alone. The LAB receipt is the frozen LAB's own record of checking every primitive, with its one-time nonce and signature removed so it reproduces.</p><div class="receipt" id="p-rcpt"></div></div>
+</div></section>
+<section class="band explain" aria-label="What this shows"><div class="wrap">
+  <div>
+    <h2>What you are watching</h2>
+    <p>A square with labelled corners, and ten moves: two quarter turns, four flips and four one-step moves. A route is a list of up to six moves. Different routes can end with the square in the same place. W2 keeps each route as its own pathway: the interior is preserved, not just the result.</p>
+    <p>Two routes that compose to the same exact map share a class. The class is a link between pathways, never a merge. A route is marked shortenable when a shorter stored route reaches the same place, so a future learner can find the shortcut. Nothing is rewritten.</p>
+  </div>
+  <div>
+    <h2>What to try</h2>
+    <p><b>Four routes, one place:</b> a quarter turn, two pairs of flips, and three turns the other way. They are four interiors with one exterior.</p>
+    <p><b>Looks close, is not:</b> claim that a diagonal flip equals a quarter turn. The claim is refused, and the first corner where they part is marked.</p>
+    <p><b>Rotate the colour code:</b> every class and verdict stays the same. Colour only labels the moves; it decides nothing.</p>
+  </div>
+  <div>
+    <h2>What is real here</h2>
+    <p class="note">The maps, classes and claim checks run in your browser, in a port of w2.py that must match the Python exactly. Every route of up to three moves was also run through the real W2 code, where the frozen LAB applies each move one at a time and issues a receipt. Those 1,110 receipts are recorded here, and the LAB's rows agree with the exact maths on every one. Longer routes have no recorded receipt; the Windows app checks them live. This is LAB code, not the qualified foundation.</p>
+  </div>
+</div></section>
+</div>
+
+<div id="room-growth" hidden>
+<style>
+.roomgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0;border-bottom:1px solid var(--line)}
+@media(max-width:900px){.roomgrid{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;height:clamp(340px,62vh,720px);background:radial-gradient(120% 90% at 50% 40%,#1b2329,#0f1316 70%);touch-action:none;overflow:hidden}
+.stage canvas{display:block;width:100%;height:100%}
+.legend{position:absolute;left:12px;right:12px;bottom:10px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--ink);pointer-events:none}
+.legend span{display:inline-flex;gap:6px;align-items:center;background:#0f1316cc;padding:3px 8px;border-radius:8px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.caption{position:absolute;left:12px;top:10px;right:12px;font-size:14px;color:var(--dim);pointer-events:none}
+.caption b{color:var(--ink)}
+#inspect{position:absolute;right:12px;top:40px;width:min(300px,70%);background:#0f1316ee;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px;display:none}
+#inspect h3{font-size:15px;margin-bottom:4px}
+.side{padding:16px max(2vw,16px);display:grid;gap:16px;align-content:start;background:var(--panel)}
+.step{display:grid;gap:8px}
+.step h2{font-size:17px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row label{font-size:14px;color:var(--dim)}
+.note{font-size:14px;color:var(--dim);margin:0}
+#verdict{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#11171b}
+#verdict h3{font-size:18px}
+#verdict p{margin:6px 0 0;font-size:15px}
+.peel{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;color:var(--dim)}
+input[type=range]{width:100%;accent-color:#e9c46a;min-height:44px}
+.toggle{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:var(--ink);min-height:44px;cursor:pointer}
+.toggle input{width:20px;height:20px}
+</style>
+<section id="room" class="roomgrid" aria-label="Shell growth room">
+  <div id="stage" class="stage">
+    <div id="caption" class="caption"></div>
+    <div id="inspect" role="dialog" aria-live="polite"></div>
+    <div id="legend" class="legend"></div>
+  </div>
+  <div class="side">
+    <div class="row" style="justify-content:space-between"><span class="badge b-port">PORT · seed-ops decode + M1</span><button id="selfcheck" style="min-height:36px;font-size:14px">Run self-check</button></div>
+    <p class="note" id="selfresult">This code is a JavaScript copy of the tested Python. It must reproduce the Python's answers exactly on 108 published test cases; press Run self-check to repeat that in your browser.</p>
+
+    <div id="verdict" aria-live="polite"><h3>Grown</h3><p>Pick a step.</p></div>
+
+    <div class="step">
+      <h2>1 · Grow an object</h2>
+      <div class="row">
+        <select id="fam" aria-label="Kind of object">
+          <option value="additive">Additive growth rule</option>
+          <option value="table">General growth table</option>
+          <option value="exception">Table + one hidden exception</option>
+          <option value="random">Random (no rule)</option>
+          <option value="fooled">Example: the system is fooled</option>
+          <option value="caught">Example: the mismatch is caught</option>
+        </select>
+        <button id="grow">Grow new</button>
+      </div>
+      <p class="note" id="famnote"></p>
+    </div>
+
+    <div class="step">
+      <h2>2 · Collapse it</h2>
+      <div class="row">
+        <button id="c-two">Keep two outer shells</button>
+        <button id="c-one">Keep the outer shell only</button>
+        <button id="c-seed">Keep the seed only</button>
+      </div>
+    </div>
+
+    <div class="step">
+      <h2>3 · Rebuild the inside</h2>
+      <div class="row"><button id="rebuild">Rebuild</button><button id="gauge" hidden>Show the 7 hidden interiors</button></div>
+      <div class="row" id="m2row" hidden><button id="m2run">Run the exact solver (M2) <span class="badge b-live">LIVE</span></button><select id="m2budget" aria-label="Time budget"><option value="0">Experiment budget (90 s, or 150 s for one shell)</option><option value="20">Quick: 20 s</option><option value="2">2 s: too short on purpose, shows undecided</option></select></div>
+    </div>
+
+    <div class="step">
+      <h2>4 · Try to break it</h2>
+      <div class="row">
+        <button id="tamper">Recolour one outer voxel</button>
+        <button id="swap">Swap in another object's outer shell</button>
+      </div>
+      <label class="toggle"><input type="checkbox" id="tapmode"> Tap a voxel on the outer shell to recolour it</label>
+      <label class="toggle"><input type="checkbox" id="compare"> Compare with the true object</label>
+    </div>
+
+    <div class="step">
+      <h2>5 · Look inside</h2>
+      <p class="note">Turning, separating and fading shells changes only the picture. The data and every result stay exactly the same.</p>
+      <div class="peel"><span>Peel</span><input type="range" id="peel" min="0" max="9" value="9" aria-label="Show shells up to"><span id="peelv">all</span></div>
+      <div class="peel"><span>Separate</span><input type="range" id="sep" min="0" max="1.5" step="0.05" value="0" aria-label="Separate the shells"><span id="sepv">none</span></div>
+      <div class="peel"><span>Kept shells</span><input type="range" id="opac" min="0.08" max="1" step="0.02" value="1" aria-label="Kept shell opacity"><span id="opacv">solid</span></div>
+      <div class="peel"><select id="turnshell" aria-label="Shell to turn"><option value="1">Shell 1</option><option value="2">Shell 2</option><option value="3">Shell 3</option><option value="4">Shell 4</option><option value="5">Shell 5</option><option value="6">Shell 6</option><option value="7">Shell 7</option><option value="8">Shell 8</option><option value="9">Shell 9</option></select><input type="range" id="turn" min="-180" max="180" step="5" value="0" aria-label="Turn this shell"><span id="turnv">0°</span></div>
+      <div class="row"><button id="stagger">Turn every shell a little</button><button id="unturn">Line them up</button></div>
+      <label class="toggle"><input type="checkbox" id="paths"> Light up the evidence pathways</label>
+      <label class="toggle"><input type="checkbox" id="onlyopen"> Show only what is not verified</label>
+      <label class="toggle"><input type="checkbox" id="cut" checked> Cut away one corner</label>
+      <label class="toggle"><input type="checkbox" id="cubes"> Show the cube lattice the maths runs on</label>
+    </div>
+  </div>
+</section>
+
+<style>
+.meters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h2{font-size:20px;margin-bottom:8px}
+.big{font-family:"Inter Tight",Inter,sans-serif;font-size:34px;font-weight:700;line-height:1}
+.bars{display:grid;gap:8px;margin-top:8px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px}
+.bar div{height:14px;border-radius:4px;background:#2a333a;overflow:hidden}
+.bar div i{display:block;height:100%;background:var(--c5)}
+.bar b{font-weight:600;font-variant-numeric:tabular-nums}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:14px}
+.kv dt{color:var(--dim)}.kv dd{margin:0;font-variant-numeric:tabular-nums}
+.receipt{display:grid;gap:6px;font-size:14px}
+.receipt div{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:8px}
+.receipt span:first-child{color:var(--dim)}
+</style>
+<section class="band" aria-label="Measurements"><div class="wrap meters">
+  <div class="card"><h2>Time</h2><div class="big" id="t-main">–</div><p class="note" id="t-note">Measured on this device. Not a benchmark.</p><dl class="kv" id="t-kv"></dl></div>
+  <div class="card"><h2>Storage</h2><p class="note">Bytes needed to rebuild the whole object exactly.</p><div class="bars" id="bars"></div><p class="note" id="s-note"></p></div>
+  <div class="card"><h2>Pathway</h2><dl class="kv" id="path"></dl></div>
+  <div class="card"><h2>Receipts</h2><p class="note">SHA-256 fingerprints computed in this browser. Change one voxel and its fingerprint changes completely.</p><div class="receipt" id="rcpt"></div></div>
+</div></section>
+
+<style>
+.explain .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:24px}
+.explain h2{font-size:24px;margin-bottom:8px}
+.explain p{margin:0 0 10px;max-width:68ch}
+details{border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.concept{border:1px dashed #d08770;border-radius:14px;padding:16px}
+</style>
+<section class="band explain" aria-label="What this shows"><div class="wrap">
+  <div>
+    <h2>What you are watching</h2>
+    <p>The rules and the rebuild run on a cube lattice, the one the experiment tested. By default each cube shell is drawn as a sphere of the same radius. That changes the picture only: the same voxels, the same neighbours, the same results. Tick the cube box to see the lattice itself.</p>
+    <p>Each object grows outward from one centre voxel. Every new voxel takes its colour from its parent, one step further in, by a growth rule. The rule depends on the direction it grows in (26 directions) and the parent's colour (7 colours).</p>
+    <p>Collapse keeps only part of the object. Rebuild works inward from what remains. A voxel turns <b>verified</b> only when every colour but one has been ruled out. Voxels with a few colours left are <b>candidates</b>. Voxels where nothing has been ruled out stay <b>unresolved</b>, and are kept as residue, never guessed.</p>
+    <p>The evidence pathways connect each verified voxel to the known children that ruled out every other colour. They are the reason it is verified. Turn the shells apart and the pathways stretch but still connect: a different view of the same relationships, not new information.</p>
+    <p>Two shells reveal how the object grew; one shell does not. With the additive rule, two shells pin down all 3,375 inside voxels. One shell leaves seven equally good insides, whichever shell you look at.</p>
+  </div>
+  <div>
+    <h2>Breaking it</h2>
+    <p>Recolour an outer voxel, or pair the outer shell of one object with the shell below from another. The rebuild stops and marks the clash in pink. Once it finds a contradiction, it claims nothing about the inside.</p>
+    <p>A hidden exception is harder. Sometimes it is caught. Sometimes the rebuild proves a voxel's colour under its rule, and the proof is still wrong, because the object did not follow the rule. Turn on Compare to see those voxels caged in orange. A proof is only as good as the model it assumes.</p>
+    <details><summary>For technical reviewers</summary>
+      <p class="note">The port reproduces three Python modules from the frozen shell-growth package: seedops.decode, the M1 direct-algebra rebuild, and the additive gauge check. They must match byte for byte on 108 golden checks, generated from those modules on their own random objects. Deliberate faults in the port are caught by these checks. Faults that cannot change any output (for example, the order M1 visits shells, which reaches the same fixed point) are recorded as equivalent. The candidate colour sets shown here are M1's own exclusions at its end state: an upper bound. The exact solver (M2, CP-SAT) runs only in the Windows app.</p>
+      <p class="note mono" id="prov"></p>
+    </details>
+  </div>
+  <div class="concept">
+    <span class="badge b-con">CONCEPT · nothing computed</span>
+    <h2 style="margin-top:10px">Not built yet</h2>
+    <p>Handing a collapsed object to another LEVIS, which rebuilds it from the shells and the receipts alone.</p>
+    <p>Motion: tracking an object that moves and turns, rather than one that only grows.</p>
+    <p>A learner that notices which rebuild pathways can be shortened.</p>
+  </div>
+</div></section>
+</div>
+
+<script src="vendor/three-0.158.0.min.js"></script>
+<script src="shell.js"></script>
+<script src="live.js"></script>
+<script>
+{
+const rooms = ['reasoning', 'growth', 'pathways'];
+function route() {
+  const want = rooms.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'reasoning';
+  rooms.forEach(r => { document.getElementById('room-' + r).hidden = r !== want; document.getElementById('tab-' + r).setAttribute('aria-current', r === want ? 'page' : 'false'); });
+  window.dispatchEvent(new Event('resize'));
+}
+addEventListener('hashchange', route); route();
+}
+</script>
+<script src="growth.js"></script>
+<script src="reasoning.js"></script>
+<script src="w2.js"></script>
+<script src="pathways.js"></script>
+</body>
+</html>

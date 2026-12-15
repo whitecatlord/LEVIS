@@ -1,0 +1,6 @@
+# LEVIS Workspace: which Python runs what. Copy this file to pythons.cfg and fill in full paths.
+# Run check_python.py with each candidate to see which packages it has. Nothing is installed.
+# server needs cryptography and pydantic (reasoning loop and W2, live)
+server=C:\path\to\python.exe
+# m2 needs numpy and ortools 9.15 (the exact solver)
+m2=C:\path\to\another\python.exe

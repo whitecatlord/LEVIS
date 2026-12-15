@@ -1,0 +1,35 @@
+ANSWER-BEARING: NO.
+
+LEVIS Workspace 0.1.1: repairs for Codex's Windows verification of 0.1 (HOLD, 15 December 2026)
+
+F-1  Uncertainty display (shell room, exact solver)
+     When M2 ran out of budget before deciding feasibility, it correctly returned UNDECIDED
+     with no counts. The page then tried to format those missing counts and crashed.
+     Repaired:
+       - every count and time is formatted safely, showing "–" when absent;
+       - UNDECIDED is stated in words, and the whole inside is drawn as unresolved residue;
+       - a "2 s: too short on purpose" budget shows this on demand;
+       - the default is now the experiment budget (90 s, or 150 s for one shell).
+F-2  Offline operation
+     The page requested Google Fonts. The fonts are now bundled under site/fonts (Inter,
+     Inter Tight and JetBrains Mono, with their licences). No outside request remains: a
+     browser test that blocked and logged every non-local request recorded none. Self-check 7
+     scans the page and its scripts for outside web addresses.
+F-3  Dependencies split across two environments
+     The server and M2 may now use different Pythons. pythons.cfg names "server=" (cryptography,
+     pydantic) and "m2=" (numpy, ortools). check_python.py reports which roles a Python can
+     fill. Tested with the server on Python 3.12 (no numpy) and M2 on Python 3.13: 11/11.
+     Nothing is installed.
+F-4  Shutdown
+     The page's "Stop the app" button, STOP-LEVIS-WORKSPACE.cmd and "server.py --stop" ask the
+     app to stop. It exits with code 0, closes the LAB worker and removes _tmp. The launcher
+     prints the exit code.
+Also:
+  - POST requests must be JSON. A browser must then ask permission first, which this server
+    never grants to other sites. Self-check 8.
+  - The isolation check now accepts standard-library files that are links to elsewhere
+    (Debian's sitecustomize), and still flags anything from LEVIS_LAB or levis_packet.
+Not established, and still open:
+  - System-wide filesystem isolation needs an external monitor (for example, Process Monitor
+    on Windows). The app writes only to its own _tmp by design, but nothing in it can prove
+    the negative.

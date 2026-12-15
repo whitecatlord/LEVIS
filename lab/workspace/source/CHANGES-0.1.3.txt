@@ -1,0 +1,57 @@
+ANSWER-BEARING: NO.
+
+LEVIS Workspace 0.1.3: repair for Codex's Windows verification of 0.1.2 (HOLD on F-5, 15 December 2026)
+
+F-5  Shutdown reported from evidence that cannot show it
+     In 0.1.2 one lost status response was read as "stopped" (after about 0.79 s, with the
+     server still running), and the "10 s" window ran 40.67 s.
+     Cause: a browser can see only whether the app answers. A stop and a lost connection
+     look the same from a web page.
+     Rule now, following Codex's three states:
+       RUNNING      the same app instance answers.
+       UNCONFIRMED  the app has stopped answering this page; state unknown.
+       STOPPED      the operating system reports that the server process has exited.
+
+     The page (live.js) never says STOPPED. It can say only RUNNING or UNCONFIRMED.
+       - Before stopping, it reads the app's instance id (new in /api/status, with the pid).
+       - Stop blocked or refused: it asks again. If the same instance answers, it says the
+         stop failed and the app is still running. If nothing answers, UNCONFIRMED.
+       - Stop accepted: it watches for 10 s by the clock (performance.now), with each probe
+         limited to 1 s. One lost answer changes nothing. Only 3 misses in a row, spread
+         over at least 1.5 s, give UNCONFIRMED, and the text says a lost connection looks
+         the same. Same instance still answering at 10 s: "NOT stopped".
+       - A different instance answering is reported as a replacement, not as a stop.
+
+     STOPPED comes only from STOP-LEVIS-WORKSPACE.cmd (server.py --stop):
+       - It reads pid and instance from /api/status, opens the process with the OS, then
+         asks /api/status again: the same instance must still hold that pid. Only then does
+         it send the stop. (A running process's pid cannot be reused, so the watch is tied
+         to the server.) If the app changed or went quiet in between, nothing is sent: exit 4.
+         Windows: OpenProcess (SYNCHRONIZE | QUERY_LIMITED_INFORMATION), then
+         WaitForSingleObject and GetExitCodeProcess.
+         A failed wait is reported as unobserved (exit 4), not as running.
+         Elsewhere: existence check only (signal 0; a zombie counts as exited). No exit
+         code is available there, so it prints STOPPED without one.
+       - It never signals, kills or ends any process. It only watches.
+       - Exit codes: 0 STOPPED (exit code 0); 3 exited with a nonzero code; 1 NOT STOPPED
+         after 20 s; 2 no app answered; 4 could not observe the process.
+       - The .cmd now passes that exit code back to whoever ran it.
+     The launch window still prints "stopped cleanly" when the server itself exits.
+
+Tested on Linux:
+  - selfcheck_app.py: 12/12. New check 11: --stop on a fresh instance printed STOPPED, the
+    server exited 0, and a second --stop found nothing (exit 2).
+  - --stop against a stand-in server that accepts the stop and keeps running:
+    "NOT STOPPED ... still running after 20 seconds", exit 1.
+  - Browser, real app:
+      A  stop request blocked: "still running" (1.2 s); server alive.
+      B  stop faked as accepted, server up: "NOT stopped" (11.5 s); server alive.
+      E  as B, first status answer after the stop dropped: "NOT stopped" (11.7 s).
+      F  as B, every status answer after the stop dropped: UNCONFIRMED (3.4 s); server alive.
+         This is the case 0.1.2 got wrong. The page no longer claims a stop.
+      C  real stop: UNCONFIRMED (3.4 s); server gone; launch window "stopped cleanly", exit 0.
+    No page errors.
+
+NOT tested here: the Windows OpenProcess path. Linux cannot run it, so Codex must test it.
+Unchanged: the engines, the conformance data, and every result the page displays.
+Still open: system-wide filesystem isolation (needs an external monitor).
