@@ -2,9 +2,11 @@
 
 **Can two views of a growing cube tell you what’s hidden inside?** Try it on Windows, trace how LEVIS reaches a decision, and inspect the evidence for each step.
 
-**[Download Workspace 0.1.3 for Windows (.zip)](https://github.com/whitecatlord/LEVIS/raw/refs/heads/main/lab/workspace/LEVIS-WORKSPACE-0.1.3.zip)** · [Setup and checksum](lab/workspace/README.md) · [Browse the Python and browser source](lab/workspace/source/)
+**[Download Workspace 0.1.3 for Windows (.zip)](https://github.com/whitecatlord/LEVIS/raw/refs/heads/main/lab/workspace/LEVIS-WORKSPACE-0.1.3.zip)** · [Setup and checksum](lab/workspace/README.md) · [Browse the Python and browser source](workspace/)
 
 Windows · Python required for live computation · Runs locally · Experimental
+
+**Developers** · [Component map and verification status](docs/COMPONENTS.md) · [Regression checks](tests/README.md) · [Branch and archive inventory](archive/README.md)
 
 ## Get started
 
@@ -34,7 +36,7 @@ The result depends on the rule. Try a general growth table and inspect what rema
 | ---: | ---: | ---: |
 | 12 / 12 | 108 / 108 | 7,970 / 7,970 |
 
-[Workspace 0.1.3 changes](lab/workspace/source/CHANGES-0.1.3.txt) · [Verification limits](lab/workspace/README.md#verification-and-limits) · [Report a problem](https://github.com/whitecatlord/LEVIS/issues)
+[Workspace 0.1.3 changes](workspace/CHANGES-0.1.3.txt) · [Verification limits](lab/workspace/README.md#verification-and-limits) · [Report a problem](https://github.com/whitecatlord/LEVIS/issues)
 
 The browser reports **UNCONFIRMED** when it loses contact. The Windows stop helper checks whether the process exited. Slow startup can delay replies, and solver setup can exceed the selected budget. The checks cover this demonstrator. They establish no general speed advantage for geometric computation.
 
@@ -128,7 +130,11 @@ Edit the proposal before recording it. A proposal grants no execution authority.
 ## Source layout
 
 ```text
-lab/workspace/    Workspace 0.1.3 Windows ZIP, source and startup guide
+workspace/        Workspace 0.1.3 application, engines and browser UI
+lab/workspace/    Published Windows ZIP and startup guide
+tests/            Packaging and integrity checks
+tools/            Public history inventory generator
+archive/          Public branch, module and release catalogs
 lab/communication/  Compact communication experiments
 candidates/       Preserved runtime M1.1 and separate modular M0 source
 docs/             Architecture, reviews, public scope and contribution guide
@@ -140,7 +146,7 @@ restore_levis.py
 llms.txt          Concise entry point for AI-assisted inspection
 ```
 
-Download the public source ZIP or text transfer from [Releases](../../releases). The public artifacts exclude historical chat exports. The private recovery master remains a separate local artifact.
+Download the public source ZIP or text transfer from [Releases](https://github.com/whitecatlord/LEVIS/releases). The public artifacts exclude historical chat exports. The private recovery master remains a separate local artifact.
 
 ## Help build the next layer
 

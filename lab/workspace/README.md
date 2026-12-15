@@ -1,6 +1,6 @@
 # LEVIS Workspace 0.1.3
 
-**Windows research demonstrator** · [Download the verified ZIP](https://github.com/whitecatlord/LEVIS/raw/refs/heads/main/lab/workspace/LEVIS-WORKSPACE-0.1.3.zip) · [Browse the source](./source/) · [Read the change log](./source/CHANGES-0.1.3.txt)
+**Windows research demonstrator** · [Download the verified ZIP](https://github.com/whitecatlord/LEVIS/raw/refs/heads/main/lab/workspace/LEVIS-WORKSPACE-0.1.3.zip) · [Browse the source](../../workspace/) · [Read the change log](../../workspace/CHANGES-0.1.3.txt)
 
 Explore a reasoning trace, reconstruct a cube from its outer shells and compare different routes to the same mathematical result. The workspace runs on your computer at [127.0.0.1:8777](http://127.0.0.1:8777/).
 
@@ -50,7 +50,7 @@ Expected SHA-256
 86ac2a04af63704951357f37aabe7d82ae3fac53165a2f24186f3fead419a23b
 ```
 
-The [source directory](./source/) mirrors the archive contents. Its [manifest](./source/MANIFEST-SHA256.txt) covers the application files. From that directory, run `selfcheck_app.py` with your configured server Python. See the [original instructions](./source/README.txt) for details.
+The [source directory](../../workspace/) mirrors the archive contents. Its [manifest](../../workspace/MANIFEST-SHA256.txt) covers the application files. From that directory, run `selfcheck_app.py` with your configured server Python. See the [original instructions](../../workspace/README.txt) for details.
 
 ## Verification and limits
 
@@ -58,4 +58,4 @@ Windows verification passed 12/12 application checks, 108/108 shell checks and 7
 
 The display illustrates computation. These checks establish no speed advantage for geometric representations. The bundled prototype remains experimental. This package does not change the qualified foundation or the hosted demonstration.
 
-See the repository's [licensing scope](../../LICENSES.md), [Three.js notice](source/site/vendor/three-LICENSE.txt) and [font licenses](source/site/fonts/). Existing terms remain in effect.
+See the repository's [licensing scope](../../LICENSES.md), [Three.js notice](../../workspace/site/vendor/three-LICENSE.txt) and [font licenses](../../workspace/site/fonts/). Existing terms remain in effect.

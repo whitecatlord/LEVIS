@@ -1,7 +1,9 @@
 # LEVIS
 > Public research source for portable AI memory, evidence-aware knowledge geometry, provenance, and governed agent architecture.
 
-READ FIRST — NEW DESIGN FLAG (2026-11-01): docs/COMMUNICATION_GEOMETRY_2026-11-01.md.
+Start with docs/COMPONENTS.md for scope and workspace/ for Workspace 0.1.3. See archive/README.md for historical versions.
+
+Historical design note (2026-11-01): docs/COMMUNICATION_GEOMETRY_2026-11-01.md.
 Exact source -> typed ledger -> compact references; context-loss experiments pending.
 Library ZIP recovered; 12 transport checks reproduced locally. See lab/communication/README.md.
 Public experiments and replies: https://github.com/whitecatlord/LEVIS/discussions
