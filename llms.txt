@@ -3,6 +3,8 @@
 
 Start with docs/COMPONENTS.md for scope and workspace/ for Workspace 0.1.3. See archive/README.md for historical versions.
 
+Architect One tests (2026-12-27): lab/architect-one/README.md. Results only; engine unpublished; simulated worlds; no independent review.
+
 Historical design note (2026-11-01): docs/COMMUNICATION_GEOMETRY_2026-11-01.md.
 Exact source -> typed ledger -> compact references; context-loss experiments pending.
 Library ZIP recovered; 12 transport checks reproduced locally. See lab/communication/README.md.

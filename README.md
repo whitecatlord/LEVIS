@@ -6,6 +6,15 @@
 
 Windows · Python required for live computation · Runs locally · Experimental
 
+> [!NOTE]
+> **New, December 27: Architect One.** A small reasoner that learns rules from noise and keeps nothing without a check and a person's yes. **[See the tests, including what failed](lab/architect-one/README.md)**
+>
+> - It found 48.9 of 52 hidden rules and stored them in 289 bytes.
+> - It said "I know" 2,069 times and was wrong 0 times.
+> - Geometry lost to an ordinary error-correcting code at repairing data.
+>
+> All of it ran in simulated worlds. The engine isn't published, and nobody independent has reviewed it yet.
+
 **Developers** · [Component map and verification status](docs/COMPONENTS.md) · [Regression checks](tests/README.md) · [Branch and archive inventory](archive/README.md)
 
 ## Get started
@@ -84,6 +93,7 @@ Python 3.12+; the tracking and restoration helpers use the standard library.
 | Layer | Present evidence | Next engineering step |
 | --- | --- | --- |
 | [Workspace 0.1.3](lab/workspace/README.md) | Windows demonstrator with live reasoning, shell reconstruction and route receipts | Review usability and reproduce the published checks |
+| [Architect One](lab/architect-one/README.md) | Test scripts and results from simulated worlds. Engine unpublished | Try real data and get independent review |
 | Bounded Base and fixed stock worker | Recorded scoped acceptance/adoption; preserved artifacts and limitations | Keep the exact inherited boundaries |
 | Earlier desktop application | Local-model chat, restricted reference tools, ZIP intake and GUI-hosted draft jobs in inherited source | Extract durable work from the GUI process |
 | Runtime M1.1 | Windows coordinator, authenticated local IPC, single-writer actor, lifecycle events and receipts | **Repair revision/history consistency and stored-receipt validation** |
@@ -136,6 +146,7 @@ tests/            Packaging and integrity checks
 tools/            Public history inventory generator
 archive/          Public branch, module and release catalogs
 lab/communication/  Compact communication experiments
+lab/architect-one/  Architect One test scripts and results
 candidates/       Preserved runtime M1.1 and separate modular M0 source
 docs/             Architecture, reviews, public scope and contribution guide
 lineage/          Public engineering index and artifact identities
