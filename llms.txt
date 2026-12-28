@@ -1,4 +1,8 @@
 # LEVIS
+
+LEVIS Acorn Beta for Windows x64: https://github.com/whitecatlord/LEVIS/releases/tag/levis-acorn-beta-1
+Eight Core modules ship compiled without source in this package. Optional guest checks measure repetition of supplied numbers. Workspace 0.1.3 is a separate demo.
+
 > Public research source for portable AI memory, evidence-aware knowledge geometry, provenance, and governed agent architecture.
 
 Start with docs/COMPONENTS.md for scope and workspace/ for Workspace 0.1.3. See archive/README.md for historical versions.

@@ -1,4 +1,41 @@
-# LEVIS Workspace 0.1.3
+<p align="center"><img src="assets/acorn-beta.svg" width="100%" alt="LEVIS Acorn Beta — Watch a rule take shape. Rewind its history."></p>
+
+<p align="center"><strong><a href="https://github.com/whitecatlord/LEVIS/releases/download/levis-acorn-beta-1/LEVIS-Acorn-Beta-1-win-x64.zip">Download Acorn Beta for Windows x64 ↓</a></strong> &nbsp; · &nbsp; <a href="https://github.com/whitecatlord/LEVIS/releases/tag/levis-acorn-beta-1">Release notes</a> &nbsp; · &nbsp; <a href="https://github.com/whitecatlord/LEVIS/releases/download/levis-acorn-beta-1/LEVIS-Acorn-Beta-1-win-x64.zip.sha256">SHA-256</a></p>
+
+<p align="center">12.5 MB &nbsp; / &nbsp; Python included &nbsp; / &nbsp; Runs locally without a language model</p>
+
+## What did the system know before it found the next rule?
+
+LEVIS Acorn Beta explores that question in a simulated world. Watch it build rules from numerical examples, then rewind to the moment one rule began to depend on another. Each **plate** represents a rule. Lines connect it to the earlier rules it uses.
+
+### Take your first look
+
+1. **Extract** the entire [Windows ZIP](https://github.com/whitecatlord/LEVIS/releases/download/levis-acorn-beta-1/LEVIS-Acorn-Beta-1-win-x64.zip) into a fresh, writable folder. Use the named download above. GitHub’s automatic source archives omit the runtime.
+2. **Check** the installation with `CHECK.cmd`. Expect 12 passes. Run `START-ACORN.cmd` and keep the browser tab active.
+3. **Rewind** with **Acorn / Rewind** in the upper left. Select **Latest**, choose a plate that uses another plate, then step back with **Earlier**. When did the connection first appear? Return to that snapshot and try **Evaluate** with your own inputs.
+
+Rewind preserves proposals, including ones that may be wrong. **Keep** separately saves a supported selection for rechecking. Close the tab and press **Ctrl+C** in the server window to stop. Keep your used folder private. Share only the original ZIP.
+
+### What the beta demonstrates
+
+| On one Windows 11 x64 PC | Observed result |
+| --- | --- |
+| Clean installation | All 12 packaged checks passed. |
+| Two automatic cycles | Two different seeds produced 86 recorded snapshots in total. |
+| Restart | The first snapshot returned 14 for input 7 before and after restart. |
+
+**Optional guests.** With Ollama and the three models listed in [the release notes](https://github.com/whitecatlord/LEVIS/releases/tag/levis-acorn-beta-1), select **Connect local Ollama trio**. Guests receive the computed integer and are asked to repeat it. The app compares cleaned reply text exactly, so `7.0` differs from `7`. A mismatch cannot replace the decoded result. This tests faithful repetition. Whether the guests can catch a wrong calculation remains open.
+
+**What you can inspect.** The ZIP includes readable browser and Python code. **Eight Core reasoning modules are compiled. Their source is not included.** The embedded Python distribution accounts for about 96% of the ZIP. No model weights are bundled. See `runtime/LICENSE`, `runtime/NOTICE` and `python/LICENSE.txt` for licensing.
+
+> [!NOTE]
+> This unsigned research beta has been tested on one machine. If you try it elsewhere, [report your Windows version, check count and first unexpected result](https://github.com/whitecatlord/LEVIS/issues). Please leave out private logs and memory files.
+
+---
+
+## Earlier experiment · Workspace 0.1.3
+
+This separate Windows demo requires Python. Its setup and test counts below apply only to Workspace.
 
 **Can two views of a growing cube tell you what’s hidden inside?** Try it on Windows, trace how LEVIS reaches a decision, and inspect the evidence for each step.
 
