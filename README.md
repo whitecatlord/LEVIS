@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/recursive-squirrel-works.webp" width="100%" alt="Recursive Squirrel Works - Unique AI Solutions for Your World"></p>
+
 <p align="center"><img src="assets/acorn-beta.svg" width="100%" alt="LEVIS Acorn Beta — Watch a rule take shape. Rewind its history."></p>
 
 <p align="center"><strong><a href="https://github.com/whitecatlord/LEVIS/releases/download/levis-acorn-beta-1/LEVIS-Acorn-Beta-1-win-x64.zip">Download Acorn Beta for Windows x64 ↓</a></strong> &nbsp; · &nbsp; <a href="https://github.com/whitecatlord/LEVIS/releases/tag/levis-acorn-beta-1">Release notes</a> &nbsp; · &nbsp; <a href="https://github.com/whitecatlord/LEVIS/releases/download/levis-acorn-beta-1/LEVIS-Acorn-Beta-1-win-x64.zip.sha256">SHA-256</a></p>
