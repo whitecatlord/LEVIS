@@ -1,5 +1,41 @@
 <p align="center"><img src="assets/recursive-squirrel-works.webp" width="100%" alt="Recursive Squirrel Works - Unique AI Solutions for Your World"></p>
 
+# LEVIS Acorn 2 Beta
+
+**[Download Acorn 2 for Windows x64 ↓](https://github.com/whitecatlord/LEVIS/releases/download/levis-acorn-2-beta-public/LEVIS-Acorn-2-Beta-Public-win-x64.zip)** &nbsp; · &nbsp; [Release notes](https://github.com/whitecatlord/LEVIS/releases/tag/levis-acorn-2-beta-public) &nbsp; · &nbsp; [SHA-256](https://github.com/whitecatlord/LEVIS/releases/download/levis-acorn-2-beta-public/LEVIS-Acorn-2-Beta-Public-win-x64.zip.sha256)
+
+**Public learning demo** · Runs locally in a console · Python included · No language model required
+
+Run a set of built-in number puzzles and watch it try to find a rule that fits. It starts with 11 supplied rules and a comparison toolkit. Across 24 exercises, it tries arithmetic expressions on 16 examples, then checks a matching candidate against 24 more. When it can’t find a match, it records `UNRESOLVED`.
+
+## Start on Windows
+
+1. **[Download the Windows ZIP](https://github.com/whitecatlord/LEVIS/releases/download/levis-acorn-2-beta-public/LEVIS-Acorn-2-Beta-Public-win-x64.zip).** Choose the file ending in `Public-win-x64.zip`. GitHub’s automatic source archives omit the bundled runtime.
+2. Right-click the ZIP, choose **Extract All**, and pick a new folder you can write to. Open **Acorn-2-Public** inside it.
+3. Double-click **`1-CHECK.cmd`**. Look for **PASS** with **24 visited, 21 matched, 3 unresolved**. Press a key to close the check. If it fails, stop and [report the error](https://github.com/whitecatlord/LEVIS/issues) without sharing your notebook or personal paths.
+4. Double-click **`2-START.cmd`**. In the console, type **R** and press **Enter** to run a round. The check used a temporary notebook, so your first session starts fresh.
+
+## Try a rewind
+
+**First Rooms** introduces arithmetic patterns. In **Locked House**, matches unlock more exercises. **Mirror Garden** explores distances and transformations. After your first round, type **H** to see the attempts. Then type **W** and enter **5** to see which rules matched by the fifth attempt. Your later work stays intact.
+
+| At the prompt | What happens |
+| --- | --- |
+| Enter alone | Try one exercise |
+| R | Run 24 attempts |
+| H | Show the history, including unresolved attempts |
+| W | View results through an earlier attempt |
+| Q | Quit and keep your progress |
+
+Press **Enter** after each command. Acorn saves each attempt in `notebook.json` beside the launchers. Reopen **`2-START.cmd`** in the same folder to resume. Use one window per folder.
+
+**How to read the result.** Three exercises change their outputs. Leaving them unresolved is expected. A match means an expression fit the sampled examples. The practice answers are visible in `practice.json`, so this demonstration cannot establish general learning. We tested the Windows package on one machine.
+
+---
+
+<details>
+<summary><strong>Earlier release · Acorn Beta 1 — browser demo and download</strong></summary>
+
 <p align="center"><img src="assets/acorn-beta.svg" width="100%" alt="LEVIS Acorn Beta — Watch a rule take shape. Rewind its history."></p>
 
 <p align="center"><strong><a href="https://github.com/whitecatlord/LEVIS/releases/download/levis-acorn-beta-1/LEVIS-Acorn-Beta-1-win-x64.zip">Download Acorn Beta for Windows x64 ↓</a></strong> &nbsp; · &nbsp; <a href="https://github.com/whitecatlord/LEVIS/releases/tag/levis-acorn-beta-1">Release notes</a> &nbsp; · &nbsp; <a href="https://github.com/whitecatlord/LEVIS/releases/download/levis-acorn-beta-1/LEVIS-Acorn-Beta-1-win-x64.zip.sha256">SHA-256</a></p>
@@ -32,6 +68,8 @@ Rewind preserves proposals, including ones that may be wrong. **Keep** separatel
 
 > [!NOTE]
 > This unsigned research beta has been tested on one machine. If you try it elsewhere, [report your Windows version, check count and first unexpected result](https://github.com/whitecatlord/LEVIS/issues). Please leave out private logs and memory files.
+
+</details>
 
 ---
 
